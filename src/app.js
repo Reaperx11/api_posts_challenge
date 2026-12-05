@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 
 //IMPORT ROUTES
-import postRouter from "./modules/posts/routes/postsRoutes.js";
+import postsRouter from "#modules/posts/routes/postsRoutes.js";
 
 const app = express();
 
@@ -11,6 +11,6 @@ app.use(express.json());
 app.use(cors());
 
 //USE ROUTES
-app.use("/api/v1/posts", postRouter);
+app.use("/api/v1/posts", postsRouter);
 
 export default app;

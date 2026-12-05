@@ -10,12 +10,12 @@ import validate from "#middlewares/validate.js";
 import normalize from "#middlewares/normalize.js";
 
 
-const postRouter = Router();
+const postsRouter = Router();
 
-postRouter.get("/", postsController.getPosts);
+postsRouter.get("/", postsController.getPosts);
 
-postRouter.post("/", validate(postsValidator.validateCreate), normalize, postsController.createPost);
+postsRouter.post("/", validate(postsValidator.validateCreate), normalize, postsController.createPost);
 
-postRouter.delete("/:id", postsController.deletePost);
+postsRouter.delete("/:id", postsController.deletePost);
 
-export default postRouter;
+export default postsRouter;

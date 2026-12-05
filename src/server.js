@@ -8,7 +8,7 @@ import { startConnection } from "./db/connection.js";
 
 		app.listen(port, () => console.log("*** API STARTED *** PORT: ", port));
 	} catch (error) {
-		console.log(error);
-		res.status(500).json({ error: "Internal server error" });
+		console.error("*** API START ERROR ", error);
+		process.exit(1);
 	}
 })();
