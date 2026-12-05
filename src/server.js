@@ -1,6 +1,14 @@
+import app from "./app.js";
+import { startConnection } from "./db/connection.js";
 
-//IMPORT
-import app from './app.js'
+(async function _() {
+	try {
+		await startConnection();
+		const port = process.env.PORT || 5000;
 
-app.listen (process.env.PORT || 5000, () => console.log('API STARTED'))
-
+		app.listen(port, () => console.log("*** API STARTED *** PORT: ", port));
+	} catch (error) {
+		console.log(error);
+		res.status(500).json({ error: "Internal server error" });
+	}
+})();
