@@ -9,7 +9,7 @@ const postsRepository = {
 	},
 	createPost: async (data) => {
 		const db = getConnection();
-		
+
 		const result = await db.query(
 			`INSERT INTO posts (title, description)
 			 VALUES ($1, $2)
@@ -17,7 +17,7 @@ const postsRepository = {
 			[data.title, data.description],
 		);
 
-		return result.rows;
+		return result.rows.length > 0 ? result.rows[0] : result;
 	},
 	deletePost: async (id) => {
 		const db = getConnection();
@@ -26,7 +26,7 @@ const postsRepository = {
 			"DELETE FROM posts WHERE id = $1 RETURNING *",
 			[id],
 		);
-		console.log(result)
+		console.log(result);
 		return result.rows[0] || null;
 	},
 };
